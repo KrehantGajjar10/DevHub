@@ -17,7 +17,7 @@ const Explore = () => {
           Search
         </button>
       </div>
-      <div className="bg-red-900 flex gap-10 text-black justify-start pl-10">
+      <div className="flex gap-10 text-black justify-start pl-10">
         <div className="h-50 rounded-xl bg-emerald-600 w-45 flex flex-col justify-between p-3.5">
           <div>
             <h2 className="text-xl font-bold">React</h2>
@@ -26,7 +26,7 @@ const Explore = () => {
             </h4>
           </div>
           <Link
-            to="/repository"
+            to="/repository/facebook/react"
             className="flex items-center justify-center hover:text-blue-800 font-semibold"
           >
             [ View Details ]
@@ -40,7 +40,7 @@ const Explore = () => {
             </h4>
           </div>
           <Link
-            to="/repository"
+            to="/repository/nodejs/node"
             className="flex items-center justify-center hover:text-blue-800 font-semibold"
           >
             [ View Details ]
@@ -54,7 +54,7 @@ const Explore = () => {
             </h4>
           </div>
           <Link
-            to="/repository"
+            to="/repository/vuejs/core"
             className="flex items-center justify-center hover:text-blue-800 font-semibold"
           >
             [ View Details ]
