@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { MoveLeft } from "lucide-react";
 import { getData } from "../services/githubApi";
@@ -18,12 +18,13 @@ const Repository = () => {
     navigate("/explore");
   };
 
+  useEffect(() => {
+    testApi();
+  }, []);
+
   return (
     <div>
-      <button onClick={testApi}>Fetch</button>
       {repoData.map((elem, idx) => {
-        console.log(elem);
-
         if (owner == elem.owner.login && name == elem.name) {
           return (
             <div key={idx} className="flex-col flex p-5 w-55">
