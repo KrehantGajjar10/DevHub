@@ -11,7 +11,7 @@ const RepoCard = (repo) => {
         </h4>
       </div>
       <Link
-        to="/repository/facebook/react"
+        to={`/repository/${repo.elem.owner.login}/${repo.elem.name}`}
         className="flex items-center justify-center hover:text-blue-800 font-semibold"
       >
         [ View Details ]

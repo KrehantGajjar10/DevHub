@@ -29,7 +29,11 @@ const Explore = () => {
       </div>
       <div className="flex gap-10 text-black flex-wrap pl-10">
         {repoData.map((elem, idx) => {
-          return <RepoCard elem={elem} />;
+          return (
+            <div key={idx}>
+              <RepoCard elem={elem} />;
+            </div>
+          );
         })}
       </div>
     </div>
