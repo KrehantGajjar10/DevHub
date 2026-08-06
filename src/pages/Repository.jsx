@@ -22,6 +22,8 @@ const Repository = () => {
     <div>
       <button onClick={testApi}>Fetch</button>
       {repoData.map((elem, idx) => {
+        console.log(elem);
+
         if (owner == elem.owner.login && name == elem.name) {
           return (
             <div key={idx} className="flex-col flex p-5 w-55">
@@ -38,20 +40,22 @@ const Repository = () => {
               <h4 className="text-m capitalize">{name}</h4>
               <br />
               <h4 className="text-m first-letter:uppercase">
-                {owner}'s JavaScript library
+                {elem.description}
               </h4>
               <br />
-              <h4 className="text-m">⭐ Stars</h4>
-              <h4 className="text-m">🍴 Forks</h4>
-              <h4 className="text-m">🐛 Issues</h4>
-              <h4 className="text-m">👁 Watchers</h4>
+              <h4 className="text-m">{elem.stargazers_count} ⭐ Stars</h4>
+              <h4 className="text-m">{elem.forks} 🍴 Forks</h4>
+              <h4 className="text-m">{elem.open_issues} 🐛 Issues</h4>
+              <h4 className="text-m">{elem.watchers} 👁 Watchers</h4>
               <br />
-              <h4 className="text-m">Language: JavaScript</h4>
+              <h4 className="text-m">Language: {elem.language}</h4>
               <br />
-              <h4 className="text-m">Topics:</h4>
-              <h4 className="text-m">react</h4>
-              <h4 className="text-m">javascript</h4>
-              <h4 className="text-m">frontend</h4>
+              <h4 className="text-m font-bold">Topics:</h4>
+              <h4 className="text-m capitalize">
+                {elem.topics.map((topicelem) => {
+                  return <h4 className="text-m">{topicelem}</h4>;
+                })}
+              </h4>
               <br />
               <h4 className="text-m">[ View on GitHub ]</h4>
               <h4 className="text-m">[ Save Repository ]</h4>
